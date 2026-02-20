@@ -35,7 +35,8 @@
 	background-color: white;
 	aspect-ratio: 1 / 1.414;
 	padding: 10px;
-	min-height: 97vh;
+	min-height: 100vh;
+  max-width: min-content;
 }
 
 .addButton {
