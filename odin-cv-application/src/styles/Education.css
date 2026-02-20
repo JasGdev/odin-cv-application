@@ -2,5 +2,33 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 
+.educationItemForm{
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+
+}
+
+.educationItemForm button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: auto;
+
+}
+
+
+.educationItemForm form{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.Education input {
+    width: 100px;
+}

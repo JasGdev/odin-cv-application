@@ -1,6 +1,5 @@
 import { Fragment, useState } from 'react';
 
-
 function Education({ isEditing, onToggle }) {
 	// have a educationList which contains educationItems
 	// in Editing mode
@@ -12,57 +11,24 @@ function Education({ isEditing, onToggle }) {
 
 	const [educationList, setEducationList] = useState([]);
 
-    function handleChangeItem(id, valueType, newValue) {
-        let newList = educationList.slice()
-        newList = newList.map((item) => {
-            if (item.id !== id) return item
-            return {
-                ...item, [valueType]: newValue,
-            }     
-        })
-        setEducationList(newList);
-    }
-
-	const educationListForm = educationList.map(
-		(educationItem) => {
-			return (
-				<Fragment key={educationItem.id}>
-					<div>
-						<form>
-							<input
-								type="month"
-								value={educationItem.startDate}
-								onChange={(e) =>
-									(handleChangeItem(educationItem.id, 'startDate', e.target.value))}
-							></input>
-
-							<input
-								type="month"
-								value={educationItem.endDate}
-								onChange={(e) =>
-									(handleChangeItem(educationItem.id, 'endDate', e.target.value))
-								}
-							></input>
-							<input
-								value={educationItem.name}
-								onChange={(e) =>
-									(handleChangeItem(educationItem.id, 'name', e.target.value))
-								}
-							></input>
-							<input
-								value={educationItem.level}
-								onChange={(e) =>
-									(handleChangeItem(educationItem.id, 'level', e.target.value))
-								}
-							></input>
-						</form>
-						<button>X</button>
-					</div>
-				</Fragment>
-			);
-		},
-	);
-
+	function handleChangeItem(id, valueType, newValue) {
+		let newList = educationList.slice();
+		newList = newList.map((item) => {
+			if (item.id !== id) return item;
+			return {
+				...item,
+				[valueType]: newValue,
+			};
+		});
+		setEducationList(newList);
+	}
+	function handleDeleteItem(id) {
+		let newList = educationList.slice();
+		newList = educationList.filter(
+			(item) => item.id !== id,
+		);
+		setEducationList(newList);
+	}
 	function handleNewItem() {
 		setEducationList((prevState) => [
 			...prevState,
@@ -75,6 +41,78 @@ function Education({ isEditing, onToggle }) {
 			},
 		]);
 	}
+
+
+	const educationListForm = educationList.map(
+		(educationItem) => {
+			return (
+				<Fragment key={educationItem.id}>
+					<div className='educationItemForm'>
+						<form>
+							<input
+								type="month"
+								value={educationItem.startDate}
+								onChange={(e) =>
+									handleChangeItem(
+										educationItem.id,
+										'startDate',
+										e.target.value,
+									)
+								}
+							></input>
+
+							<input
+								type="month"
+								value={educationItem.endDate}
+								onChange={(e) =>
+									handleChangeItem(
+										educationItem.id,
+										'endDate',
+										e.target.value,
+									)
+								}
+							></input>
+							<input
+								value={educationItem.name}
+								onChange={(e) =>
+									handleChangeItem(
+										educationItem.id,
+										'name',
+										e.target.value,
+									)
+								}
+							></input>
+							<input
+								value={educationItem.level}
+								onChange={(e) =>
+									handleChangeItem(
+										educationItem.id,
+										'level',
+										e.target.value,
+									)
+								}
+							></input>
+						</form>
+						<button
+							onClick={() =>
+								handleDeleteItem(educationItem.id)
+							}
+						>
+							X
+						</button>
+					</div>
+				</Fragment>
+			);
+		},
+	);
+
+    const educationListDisplay = educationList.map((educationItem) => {
+			return (
+				<Fragment key={educationItem.id}>
+                    <div className='display'>
+                        <p> {educationItem.name} — {educationItem.level} ({educationItem.startDate} - {educationItem.endDate})</p>                      
+                    </div>
+                </Fragment>)})
 
 	return isEditing ? (
 		<div className="Education">
@@ -97,6 +135,7 @@ function Education({ isEditing, onToggle }) {
 			<div className="section-title">
 				<h3>Education</h3>
 			</div>
+            {educationListDisplay}
 			<button className="editBtn" onClick={onToggle}>
 				Edit
 			</button>
