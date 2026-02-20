@@ -3,10 +3,12 @@ import Education from './components/Education';
 import LineBreak from './components/LineBreak';
 import { useState } from 'react';
 import './styles/General.css'
+import './styles/Education.css'
 
 function App() {
-  // edit and submit states for each section
+  // edit and save states for each section
   const [isGeneralEditing, setIsGeneralEditing] = useState(true);
+    const [isEducationEditing, setisEducationEditing] = useState(true);
   
 
 	return (
@@ -17,6 +19,10 @@ function App() {
         onToggle={() => setIsGeneralEditing((prev) => !prev)}
         />
 				<LineBreak/>
+        <Education
+        isEditing={isEducationEditing}
+        onToggle={() => setisEducationEditing((prev) => !prev)}
+        />
 
 			</div>
 

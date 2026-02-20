@@ -19,52 +19,41 @@ function General({ isEditing, onToggle }) {
 	return isEditing ? (
 		<div className="General">
 			<div className="form">
-				<h4></h4>
-				<label>
-					Name:
-					<input
-						className="name"
-						value={name}
-						onChange={handleNameChange}
-						placeholder="Full Name"
-						autoComplete="off"
-					/>
-				</label>
+				<input
+					className="name"
+					value={name}
+					onChange={handleNameChange}
+					placeholder="Full Name"
+					autoComplete="off"
+				/>
 
-				<label>
-					Email:
-					<input
-						className="email"
-						value={email}
-						onChange={handleEmailChange}
-						placeholder="email@example.com"
-						autoComplete="new-password"
-					/>
-				</label>
+				<input
+					className="email"
+					value={email}
+					onChange={handleEmailChange}
+					placeholder="email@example.com"
+					autoComplete="new-password"
+				/>
 
-				<label>
-					Phone Number:
-					<input
-						className="number"
-						value={number}
-						type="tel"
-						onChange={handleNumberChange}
-						placeholder="1234567890"
-						autoComplete="off"
-					/>
-				</label>
-
-				<button className="submitBtn" onClick={onToggle}>
-					Submit
-				</button>
+				<input
+					className="number"
+					value={number}
+					type="tel"
+					onChange={handleNumberChange}
+					placeholder="1234567890"
+					autoComplete="off"
+				/>
 			</div>
+			<button className="saveBtn" onClick={onToggle}>
+				Save
+			</button>
 		</div>
 	) : (
 		<div className="General">
 			<div className="display">
-				<h1>{name}</h1>
-				<h4>{email}</h4>
-				<h4>{number}</h4>
+				<h1>{name === '' ? 'Name' : name}</h1>
+				<h4>{email === '' ? 'Email' : email}</h4>
+				<h4>{number === '' ? 'Phone Number' : number}</h4>
 				<button className="editBtn" onClick={onToggle}>
 					Edit
 				</button>

@@ -1,27 +1,32 @@
 .General{
     outline: none;
     border: none;
+    position: relative;
+    min-height: 50px;
+    display: flex;
+    /* height: 80px;    */
 }
 .General .form {
-	display: flex;
-	flex-direction: column;
-    max-width: 40%;
-    gap: 5px;
-    justify-self: center;
-}
-
-.General label{
+    max-width: 100%;
+    position: relative;
     display: flex;
     flex-direction: column;
+    /* justify-content: space-evenly; */
+    align-items: center;
+    gap: 5px;
 }
 
-.General input,
-.General .submitBtn {
-	width: 100%;
-}
+.General input{
+   /* max-width: 40%; */
+   display: flex;
 
+}
 .General h4{
     color: rgb(117, 117, 117);
     font-weight: 600;
 }
+
+
+
+
 
