@@ -1,39 +1,27 @@
-import Section from './components/Section';
 import General from './components/General';
-import './styles/App.css';
+import Education from './components/Education';
+import LineBreak from './components/LineBreak';
+import { useState } from 'react';
+import './styles/General.css'
 
 function App() {
-	return (
-		<>
-			<div className="container">
-				<div className="section">
-					<General />
-				</div>
-				<div className="line-break"></div>
-				<div className="section">
-					<Section
-						title="Education"
-						content={'placeholder'}
-					/>
-				</div>
-				<div className="line-break"></div>
-				<div className="section">
-					<Section title="Work" content={'placeholder'} />
-				</div>
-				<div className="line-break"></div>
-				<div className="section">
-					<Section title="Skills" content={'placeholder'} />
-				</div>
-				<div className="line-break"></div>
+  // edit and submit states for each section
+  const [isGeneralEditing, setIsGeneralEditing] = useState(true);
+  
 
-				<Section
-					title="Languages"
-					content={'placeholder'}
-				/>
+	return (
+		<div className='App'>
+			<div className="resume-container">
+				<General 
+        isEditing={isGeneralEditing} 
+        onToggle={() => setIsGeneralEditing((prev) => !prev)}
+        />
+				<LineBreak/>
+
 			</div>
 
-			<button type='button'>Export</button>
-		</>
+			<button className='exportButton'>Export</button>
+		</div>
 	);
 }
 

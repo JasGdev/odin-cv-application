@@ -1,22 +1,31 @@
-:root {
-	margin: 0;
-	padding: 0;
-	color: black;
-}
-
-div {
-	display: flex;
-	flex-direction: column;
-}
-
-input {
-	background-color: rgba(255, 222, 173, 0);
-	color: black;
+.General{
     outline: none;
     border: none;
 }
+.General .form {
+	display: flex;
+	flex-direction: column;
+    max-width: 40%;
+    gap: 5px;
+    justify-self: center;
+}
 
-.name {
-	font-size: 2rem;
-    max-width: min(min-content, 200px);
+.General label{
+    display: flex;
+    flex-direction: column;
+}
+
+.General input,
+.General .submitBtn {
+	width: 100%;
+}
+
+.General h4{
+    color: rgb(117, 117, 117);
+    font-weight: 600;
+}
+
+.display .editBtn {
+    position: absolute;
+    right: 0px;
 }
