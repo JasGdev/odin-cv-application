@@ -1,0 +1,53 @@
+.Work {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.workItemForm, .Work .legend{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+}
+.Work .legend {
+    padding-right: 70px;
+}
+
+.workItemForm button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: auto;
+
+}
+
+
+.workItemForm form{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.Work input {
+    width: 100px;
+}
+
+.Work .top{
+    display: flex;
+    justify-content: space-between;
+}
+
+.companyName {
+    font-weight: 600;
+    font-size: 1.1rem
+}
+.companyTitle{
+    opacity: 0.7;
+}
+.companyDesc{
+    font-size: 0.8rem;
+}

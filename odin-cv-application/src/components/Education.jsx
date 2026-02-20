@@ -42,15 +42,15 @@ function Education({ isEditing, onToggle }) {
 		]);
 	}
 
-
 	const educationListForm = educationList.map(
 		(educationItem) => {
 			return (
 				<Fragment key={educationItem.id}>
-					<div className='educationItemForm'>
+					<div className="educationItemForm">
 						<form>
 							<input
 								type="month"
+                                
 								value={educationItem.startDate}
 								onChange={(e) =>
 									handleChangeItem(
@@ -106,13 +106,31 @@ function Education({ isEditing, onToggle }) {
 		},
 	);
 
-    const educationListDisplay = educationList.map((educationItem) => {
-			return (
-				<Fragment key={educationItem.id}>
-                    <div className='display'>
-                        <p> {educationItem.name} — {educationItem.level} ({educationItem.startDate} - {educationItem.endDate})</p>                      
-                    </div>
-                </Fragment>)})
+	const educationListDisplay = educationList.map(
+		(educationItem) => {
+			const allFilled =
+				(educationItem.startDate !== '' &&
+				educationItem.endDate !== '' &&
+				educationItem.name !== '' &&
+				educationItem.level !== '');
+
+
+
+
+			return allFilled? (<Fragment key={educationItem.id}>
+				<div className="display">
+					<p>
+						{' '}
+						{educationItem.name} — {educationItem.level} (
+						{educationItem.startDate} -{' '}
+						{educationItem.endDate})
+					</p>
+				</div>
+			</Fragment>) : (<div key={educationItem.id} className="display">Please fill in the all of the content</div>)
+
+			
+		},
+	);
 
 	return isEditing ? (
 		<div className="Education">
@@ -125,6 +143,12 @@ function Education({ isEditing, onToggle }) {
 					+
 				</button>
 			</div>
+			<div className="legend">
+				<div>Start Date</div>
+				<div>End Date</div>
+				<div>Name</div>
+				<div>Level of degree</div>
+			</div>
 			{educationListForm}
 			<button className="saveBtn" onClick={onToggle}>
 				Save
@@ -135,7 +159,7 @@ function Education({ isEditing, onToggle }) {
 			<div className="section-title">
 				<h3>Education</h3>
 			</div>
-            {educationListDisplay}
+			{educationListDisplay}
 			<button className="editBtn" onClick={onToggle}>
 				Edit
 			</button>

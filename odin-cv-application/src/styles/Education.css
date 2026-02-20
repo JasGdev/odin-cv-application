@@ -5,11 +5,14 @@
     gap: 10px;
 }
 
-.educationItemForm{
+.educationItemForm, .Education .legend{
     display: flex;
     justify-content: space-between;
     gap: 50px;
 
+}
+.Education .legend {
+    padding-right: 70px;
 }
 
 .educationItemForm button{
@@ -32,3 +35,4 @@
 .Education input {
     width: 100px;
 }
+
